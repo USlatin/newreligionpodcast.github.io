@@ -1715,3 +1715,118 @@ input, select, textarea {
         min-width: 150px !important;
     }
 }
+
+/* --- STEP 2: HERO LOGO DIVIDER FIX --- */
+/* Override template 5.5rem/4.75rem fixed height so .logo wraps the full circular image
+   and #header .content:before terminates cleanly at/below the bottom edge of the logo. */
+#header .logo {
+    height: auto !important;
+    line-height: normal !important;
+    margin: 0 auto !important;
+}
+
+/* --- STEP 2: INTRO VIDEO POSTER (OPTION A) --- */
+.intro-video-wrap {
+    float: right;
+    width: 40%;
+    max-width: 220px;
+    margin: 0 0 1.25rem 1.5rem;
+}
+
+.intro-video-link {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+    background: #0b0d14;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.intro-video-link img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.intro-video-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.06));
+    pointer-events: none;
+}
+
+.intro-video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(15, 18, 28, 0.78);
+    border: 1.5px solid rgba(255, 255, 255, 0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.18), 0 4px 16px rgba(0, 0, 0, 0.5);
+    transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.intro-video-play::before {
+    content: '';
+    display: block;
+    width: 0;
+    height: 0;
+    margin-left: 4px;
+    border-style: solid;
+    border-width: 10px 0 10px 18px;
+    border-color: transparent transparent transparent #ffffff;
+}
+
+.intro-video-link:hover,
+.intro-video-link:focus-visible {
+    border-color: rgba(255, 255, 255, 0.78);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+}
+
+.intro-video-link:hover img,
+.intro-video-link:focus-visible img {
+    transform: scale(1.04);
+    filter: brightness(1.06);
+}
+
+.intro-video-link:hover .intro-video-play,
+.intro-video-link:focus-visible .intro-video-play {
+    transform: translate(-50%, -50%) scale(1.1);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 28px rgba(255, 255, 255, 0.45), 0 4px 18px rgba(0, 0, 0, 0.5);
+}
+
+.intro-video-caption {
+    display: block;
+    margin-top: 0.45rem;
+    text-align: center;
+    font-size: 0.65rem;
+    letter-spacing: 0.12rem;
+    text-transform: uppercase;
+    opacity: 0.75;
+}
+
+@media screen and (max-width: 520px) {
+    .intro-video-wrap {
+        float: none;
+        width: 100%;
+        max-width: 220px;
+        margin: 0 auto 1.25rem auto;
+    }
+}

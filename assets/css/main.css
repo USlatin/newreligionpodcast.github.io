@@ -1723,6 +1723,17 @@ input, select, textarea {
     height: auto !important;
     line-height: normal !important;
     margin: 0 auto !important;
+    margin-bottom: 1.5rem !important;
+}
+
+/* --- STEP 2b: REMOVE UPPER HERO DIVIDER LINE & STEM --- */
+#header .content {
+    border-top: 0 !important;
+}
+
+#header .content:before,
+#header .content::before {
+    display: none !important;
 }
 
 /* --- STEP 2: INTRO VIDEO POSTER (OPTION A) --- */

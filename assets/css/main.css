@@ -1841,3 +1841,30 @@ input, select, textarea {
         margin: 0 auto 1.25rem auto;
     }
 }
+/* --- TIGHTER HERO SPACING (ABOVE THE FOLD) --- */
+#header .logo {
+    margin-bottom: 0 !important;
+}
+
+#header .content {
+    margin-top: 1.25rem !important;
+}
+
+#header .content .inner {
+    padding: 1.25rem 2rem 1.5rem !important;
+}
+
+#header nav {
+    margin-top: 1.5rem !important;
+}
+
+#header nav:before {
+    top: calc(-1.5rem - 1px) !important;
+    height: calc(1.5rem + 1px) !important;
+}
+
+@media screen and (max-width: 736px) {
+    #header .content .inner {
+        padding: 1.25rem 1rem 1.5rem !important;
+    }
+}
